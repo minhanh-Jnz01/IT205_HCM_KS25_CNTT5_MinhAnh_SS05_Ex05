@@ -39,17 +39,26 @@ while True:
     print("3. Thoát chương trình")
     print("-->> Mời bạn nhập lựa chọn: ")
 
-    choice = int(input("Lựa chọn: "))
-    if choice != 1 and choice != 2 and choice != 3:
+    choice = input("Lựa chọn: ")
+
+    if choice != "1" and choice != "2" and choice != "3":
         print("Lựa chọn không hợp lệ!")
         continue
+
+    choice = int(choice)
 
     match choice:
         case 1: 
             branch_count = int(input("Nhập số lượng chi nhánh: "))
+            if branch_count <= 0:
+                print("Số lượng chi nhánh phải lớn hơn 0!")
+                continue
             class_count = int(input("Nhập số lớp học của mỗi chi nhánh: "))
+            if class_count <= 0:
+                print("Số lớp học phải lớn hơn 0!")
+                continue
 
-            max_students = 0
+            max_students = -1
             best_branch = 0
 
             for branch in range(1, branch_count + 1):
@@ -66,9 +75,9 @@ while True:
                     total_students += student_count
 
                     if student_count < 10:
-                        low_class += f"Lớp {classroom}: {student_count} học viên"
+                        low_class += f"Lớp {classroom}: {student_count} học viên "
 
-                print(f"Chi nhánh {branch}: {total_students} học viên")
+                print(f"Chi nhánh {branch}: {total_students} học viên ")
 
                 if low_class == "":
                     print("Không có lớp nào dưới 10 học viên")
@@ -80,7 +89,12 @@ while True:
                     max_students = total_students
                     best_branch = branch
 
-            print(f"Chi nhánh có tổng số học viên cao nhất: Chi nhánh {best_branch} ({max_students} học viên)")
+            if best_branch != 0:
+                print(
+                    f"Chi nhánh có tổng số học viên cao nhất: "
+                    f"Chi nhánh {best_branch} "
+                    f"({max_students} học viên)"
+                )
         case 2:
 
             print("===== HƯỚNG DẪN SỬ DỤNG =====")
